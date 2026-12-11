@@ -260,7 +260,6 @@ const dom = {
   totalSize: byId<HTMLSpanElement>("totalSize"),
   selectAll: byId<HTMLInputElement>("selectAll"),
   fileList: byId<HTMLTableSectionElement>("fileList"),
-  emptyList: byId<HTMLDivElement>("emptyList"),
   removeBtn: byId<HTMLButtonElement>("removeBtn"),
   clearBtn: byId<HTMLButtonElement>("clearBtn"),
   outputName: byId<HTMLInputElement>("outputName"),
@@ -743,7 +742,6 @@ function refreshFileList(): void {
     dom.fileList.append(row);
   }
 
-  dom.emptyList.hidden = state.items.length > 0;
   dom.filesPanel.classList.toggle("is-empty", state.items.length === 0);
   const total = state.items.reduce((sum, item) => sum + item.size, 0);
   dom.itemCount.textContent = i18n.t("item_count", { count: state.items.length });
@@ -1498,17 +1496,7 @@ function wireEvents(): void {
 
   dom.addFilesBtn.addEventListener("click", () => dom.filePicker.click());
   dom.addFolderBtn.addEventListener("click", () => dom.folderPicker.click());
-  for (const button of dom.dropzone.querySelectorAll<HTMLButtonElement>("[data-action]")) {
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      if (button.dataset.action === "folder") dom.folderPicker.click();
-      else dom.filePicker.click();
-    });
-  }
-  dom.dropzone.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("button")) return;
-    dom.filePicker.click();
-  });
+  dom.dropzone.addEventListener("click", () => dom.filePicker.click());
   dom.dropzone.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
