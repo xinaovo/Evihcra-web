@@ -18,6 +18,13 @@
 #include <string>
 #include <vector>
 
+#ifndef EVIHCRA_WEB_COMMIT
+#define EVIHCRA_WEB_COMMIT "unknown"
+#endif
+#ifndef EVIHCRA_WEB_BUILD_TIME
+#define EVIHCRA_WEB_BUILD_TIME "unknown"
+#endif
+
 namespace {
 
 using evihcra::Error;
@@ -168,6 +175,8 @@ std::string web_info() {
     json << "{\"version\":\"" << evihcra::json_escape(EVIHCRA_VERSION)
          << "\",\"repository\":\"" << evihcra::json_escape(EVIHCRA_REPOSITORY)
          << "\",\"build_date\":\"" << evihcra::json_escape(EVIHCRA_BUILD_DATE)
+         << "\",\"build_time\":\"" << evihcra::json_escape(EVIHCRA_WEB_BUILD_TIME)
+         << "\",\"commit\":\"" << evihcra::json_escape(EVIHCRA_WEB_COMMIT)
          << "\",\"compiler\":\"" << evihcra::json_escape(EVIHCRA_COMPILER)
          << "\",\"engine\":\"WebAssembly (single-threaded)\"}";
     return json.str();

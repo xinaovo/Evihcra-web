@@ -15,9 +15,29 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../Evihcra" "${CMAKE_BINARY_DIR}/e
 
 set(EVIHCRA_WASM_ASSERTIONS "0" CACHE STRING "Enable Emscripten runtime assertions (0/1)")
 
+# About-page build metadata. The commit is resolved from the wrapper repository,
+# while the timestamp is generated in UTC at configure/build time.
+find_package(Git QUIET)
+set(EVIHCRA_WEB_COMMIT "unknown")
+if(GIT_FOUND)
+  execute_process(
+    COMMAND "${GIT_EXECUTABLE}" rev-parse --short=12 HEAD
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/.."
+    OUTPUT_VARIABLE EVIHCRA_WEB_COMMIT
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET)
+  if(NOT EVIHCRA_WEB_COMMIT)
+    set(EVIHCRA_WEB_COMMIT "unknown")
+  endif()
+endif()
+string(TIMESTAMP EVIHCRA_WEB_BUILD_TIME "%Y-%m-%d %H:%M:%S UTC" UTC)
+
 add_executable(evihcra_web src/bridge.cpp src/getrandom.cpp src/link_shim.cpp)
 
 target_link_libraries(evihcra_web PRIVATE evihcra_core)
+target_compile_definitions(evihcra_web PRIVATE
+  "EVIHCRA_WEB_COMMIT=\"${EVIHCRA_WEB_COMMIT}\""
+  "EVIHCRA_WEB_BUILD_TIME=\"${EVIHCRA_WEB_BUILD_TIME}\"")
 
 # --js-library files are not dependencies of the link step automatically.
 set_property(TARGET evihcra_web APPEND PROPERTY LINK_DEPENDS

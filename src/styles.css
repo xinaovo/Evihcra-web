@@ -1288,6 +1288,11 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
+#aboutCommit {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
 .about-actions {
   display: flex;
   gap: 8px;

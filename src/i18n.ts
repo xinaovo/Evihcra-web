@@ -198,6 +198,8 @@ const en: WebStrings = {
   web_decode_ready: "The decoded file is ready.",
   web_verified: "The Brotli stream is valid and complete.",
   web_bytes: "bytes",
+  web_commit: "Commit",
+  web_build_time: "Build Time (UTC)",
   repository_label: "Public Repository",
   author_line: "Authors: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Add files or folders. You can also drag and drop them here.
@@ -245,6 +247,8 @@ const zh: WebStrings = {
   web_decode_ready: "解压文件已准备好。",
   web_verified: "Brotli 数据流完整有效。",
   web_bytes: "字节",
+  web_commit: "提交",
+  web_build_time: "构建时间（UTC）",
   repository_label: "公开仓库",
   author_line: "作者：恒烈 / Henglie / EternalBlaze、Hanxiang",
   web_help_guide: `1. 添加文件或文件夹，也可以直接拖放到此处。
@@ -293,6 +297,8 @@ const ja: WebStrings = {
   web_decode_ready: "解凍ファイルの準備ができました。",
   web_verified: "Brotli ストリームは有効で完全です。",
   web_bytes: "バイト",
+  web_commit: "コミット",
+  web_build_time: "ビルド時刻 (UTC)",
   repository_label: "公開リポジトリ",
   author_line: "作者：Henglie / EternalBlaze、Hanxiang",
   web_help_guide: `1. ファイルまたはフォルダーを追加します。ここへのドラッグ＆ドロップも可能です。
@@ -341,6 +347,8 @@ const ko: WebStrings = {
   web_decode_ready: "압축 해제된 파일이 준비되었습니다.",
   web_verified: "Brotli 스트림이 유효하고 완전합니다.",
   web_bytes: "바이트",
+  web_commit: "커밋",
+  web_build_time: "빌드 시간 (UTC)",
   repository_label: "공개 저장소",
   author_line: "작성자: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. 파일이나 폴더를 추가합니다. 여기로 끌어다 놓아도 됩니다.
@@ -390,6 +398,8 @@ const fr: WebStrings = {
   web_decode_ready: "Le fichier décompressé est prêt.",
   web_verified: "Le flux Brotli est valide et complet.",
   web_bytes: "octets",
+  web_commit: "Commit",
+  web_build_time: "Date de compilation (UTC)",
   repository_label: "Dépôt public",
   author_line: "Auteurs : Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Ajoutez des fichiers ou des dossiers. Le glisser-déposer fonctionne aussi.
@@ -438,6 +448,8 @@ const ru: WebStrings = {
   web_decode_ready: "Распакованный файл готов.",
   web_verified: "Поток Brotli корректен и полон.",
   web_bytes: "байт",
+  web_commit: "Коммит",
+  web_build_time: "Время сборки (UTC)",
   repository_label: "Публичный репозиторий",
   author_line: "Авторы: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Добавьте файлы или папки. Перетаскивание тоже поддерживается.
@@ -486,6 +498,8 @@ const ar: WebStrings = {
   web_decode_ready: "الملف المفكوك جاهز.",
   web_verified: "تدفق Brotli صالح وكامل.",
   web_bytes: "بايت",
+  web_commit: "الالتزام",
+  web_build_time: "وقت البناء (UTC)",
   repository_label: "المستودع العام",
   author_line: "المؤلفون: Henglie / EternalBlaze، Hanxiang",
   web_help_guide: `1. أضف الملفات أو المجلدات، ويمكنك سحبها وإفلاتها هنا.
@@ -534,6 +548,8 @@ const tr: WebStrings = {
   web_decode_ready: "Açılan dosya hazır.",
   web_verified: "Brotli akışı geçerli ve eksiksiz.",
   web_bytes: "bayt",
+  web_commit: "Commit",
+  web_build_time: "Derleme Zamanı (UTC)",
   repository_label: "Genel Depo",
   author_line: "Yazarlar: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Dosya veya klasör ekleyin. Sürükle-bırak da çalışır.

@@ -2,6 +2,8 @@ export interface CoreInfo {
   version: string;
   repository: string;
   build_date: string;
+  build_time: string;
+  commit: string;
   compiler: string;
   engine: string;
 }

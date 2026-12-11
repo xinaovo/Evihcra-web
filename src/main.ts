@@ -302,6 +302,7 @@ const dom = {
   helpText: byId<HTMLElement>("helpText"),
   aboutDialog: byId<HTMLDialogElement>("aboutDialog"),
   aboutVersion: byId<HTMLElement>("aboutVersion"),
+  aboutCommit: byId<HTMLAnchorElement>("aboutCommit"),
   aboutArch: byId<HTMLElement>("aboutArch"),
   aboutCompiler: byId<HTMLElement>("aboutCompiler"),
   aboutBuild: byId<HTMLElement>("aboutBuild"),
@@ -1358,9 +1359,13 @@ function refreshHelp(): void {
 
 function fillAbout(info: CoreInfo): void {
   dom.aboutVersion.textContent = info.version;
+  const commit = info.commit || "unknown";
+  dom.aboutCommit.textContent = commit;
+  dom.aboutCommit.href =
+    commit === "unknown" ? WEB_REPOSITORY : `${WEB_REPOSITORY}/commit/${commit}`;
   dom.aboutArch.textContent = info.engine;
   dom.aboutCompiler.textContent = info.compiler;
-  dom.aboutBuild.textContent = info.build_date;
+  dom.aboutBuild.textContent = info.build_time || info.build_date;
   dom.aboutRepo.textContent = WEB_REPOSITORY.replace(/^https?:\/\//, "");
   dom.aboutRepo.href = WEB_REPOSITORY;
   dom.repoLink.href = WEB_REPOSITORY;
@@ -1384,7 +1389,8 @@ async function copyAboutInfo(): Promise<void> {
     `Evihcra ${info.version}`,
     `${i18n.t("architecture")}: ${info.engine}`,
     `${i18n.t("compiler")}: ${info.compiler}`,
-    `${i18n.t("build_date")}: ${info.build_date}`,
+    `${i18n.t("web_commit")}: ${info.commit}`,
+    `${i18n.t("web_build_time")}: ${info.build_time || info.build_date}`,
     `${i18n.t("repository_label")}: ${WEB_REPOSITORY}`,
     `${i18n.t("web_license")}: ${WEB_LICENSE} (${WEB_LICENSE_URL})`,
   ].join("\n");
