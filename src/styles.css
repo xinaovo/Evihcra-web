@@ -1340,6 +1340,24 @@ a:hover {
   transform: none;
 }
 
+/* Inside a modal <dialog>, a fixed-position toast would be clipped by the
+   dialog's rounded overflow box. Keep it inside the dialog and position it
+   above the footer instead. */
+.toast.in-dialog {
+  position: absolute;
+  inset-inline: auto;
+  left: 50%;
+  right: auto;
+  bottom: 64px;
+  margin: 0;
+  z-index: 20;
+  transform: translate(-50%, 8px);
+}
+
+.toast.in-dialog.visible {
+  transform: translate(-50%, 0);
+}
+
 .toast.error {
   color: var(--danger);
 }

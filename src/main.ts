@@ -328,6 +328,14 @@ const dom = {
 let toastTimer: number | undefined;
 
 function showToast(message: string, kind: "error" | "success" | "" = ""): void {
+  // Dialog elements live in the browser's top layer, above any z-indexed
+  // element in the document. Move the toast into the open dialog so feedback
+  // such as "Copied to clipboard" is not hidden behind its backdrop/shadow.
+  const openDialog = document.querySelector<HTMLDialogElement>("dialog[open]");
+  const parent: HTMLElement = openDialog ?? document.body;
+  if (dom.toast.parentElement !== parent) parent.append(dom.toast);
+  dom.toast.classList.toggle("in-dialog", parent !== document.body);
+
   dom.toast.textContent = message;
   dom.toast.classList.remove("error", "success", "visible");
   if (kind) dom.toast.classList.add(kind);
@@ -1490,6 +1498,12 @@ function wireEvents(): void {
     }
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) closeDialog(dialog);
+    });
+    dialog.addEventListener("close", () => {
+      if (dom.toast.parentElement === dialog) {
+        document.body.append(dom.toast);
+        dom.toast.classList.remove("in-dialog");
+      }
     });
   }
   dom.copyInfoBtn.addEventListener("click", () => void copyAboutInfo());
