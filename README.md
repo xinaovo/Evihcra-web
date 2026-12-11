@@ -92,7 +92,7 @@ src/
   main.ts               UI, options, preview/create/cancel, decode, i18n wiring
   core/worker.ts        module worker: OPFS lifecycle + WASM calls
   core/client.ts        typed worker RPC client
-  i18n.ts               core text table loading + web-only labels
+  i18n.ts               all UI translations (core + web-specific labels)
   styles.css            handwritten CSS, themes, RTL, responsive layout
 scripts/build-wasm.sh   emcmake/cmake build + copy to public/wasm
 public/wasm/            generated Emscripten assets (gitignored)
@@ -100,4 +100,4 @@ public/wasm/            generated Emscripten assets (gitignored)
 
 ## License
 
-Evihcra-web is Apache-2.0. Upstream Evihcra, mbedTLS, and Google Brotli keep their own licenses and notices in the submodule.
+Evihcra-web wrapper code is released under the [WTFPL](https://spdx.org/licenses/WTFPL.html). Upstream Evihcra remains Apache-2.0; mbedTLS and Google Brotli keep their own licenses and notices in the submodule.

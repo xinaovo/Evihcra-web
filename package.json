@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Browser build of Evihcra: valid archives that are intentionally larger than the input.",
-  "license": "Apache-2.0",
+  "license": "WTFPL",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

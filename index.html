@@ -8,7 +8,7 @@
       content="Evihcra makes valid archives that are intentionally larger than the input, entirely in your browser."
     />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="./icon.png" />
     <title>Evihcra — larger archives, every byte accounted for</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
@@ -17,9 +17,7 @@
       <header class="topbar">
         <a class="brand" href="./" aria-label="Evihcra">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" role="img">
-              <path d="M6 4h20v6H12v4h12v6H12v4h14v6H6z" />
-            </svg>
+            <img src="./icon.png" alt="" />
           </span>
           <span class="brand-copy">
             <h1 data-i18n="app">Evihcra</h1>
@@ -149,7 +147,7 @@
           </div>
 
           <fieldset class="target-box">
-            <legend data-i18n="target_value"></legend>
+            <legend data-i18n="web_target_size_title"></legend>
             <div class="segmented" role="radiogroup">
               <label>
                 <input type="radio" name="targetMode" value="percent" checked />
@@ -157,7 +155,7 @@
               </label>
               <label>
                 <input type="radio" name="targetMode" value="size" />
-                <span data-i18n="web_target_size"></span>
+                <span data-i18n="web_exact_size"></span>
               </label>
               <label>
                 <input type="radio" name="targetMode" value="maximize" />
@@ -324,7 +322,9 @@
         <button class="icon-btn" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       </div>
       <div class="about-body">
-        <div class="about-mark" aria-hidden="true">E</div>
+        <div class="about-mark" aria-hidden="true">
+          <img src="./icon.png" alt="" />
+        </div>
         <p class="about-tagline" data-i18n="subtitle"></p>
         <dl class="about-grid">
           <dt data-i18n="version_label"></dt>
@@ -338,7 +338,9 @@
           <dt data-i18n="repository_label"></dt>
           <dd><a id="aboutRepo" href="#" target="_blank" rel="noreferrer">—</a></dd>
           <dt data-i18n="web_license"></dt>
-          <dd>Apache-2.0</dd>
+          <dd>
+            <a href="https://spdx.org/licenses/WTFPL.html" target="_blank" rel="noreferrer">WTFPL</a>
+          </dd>
         </dl>
         <div class="about-actions">
           <button class="btn small" id="copyInfoBtn" type="button" data-i18n="copy_info"></button>

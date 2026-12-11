@@ -121,11 +121,6 @@ export class CoreClient {
     });
   }
 
-  async allTexts(keys: string): Promise<Record<string, Record<string, string>>> {
-    const response = await this.request({ type: "texts", keys });
-    return JSON.parse(response.json) as Record<string, Record<string, string>>;
-  }
-
   async plan(
     payload: RunPayload,
     onProgress?: (done: number, total: number) => void,

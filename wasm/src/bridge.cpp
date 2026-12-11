@@ -163,62 +163,6 @@ std::string web_cancel() {
 
 void web_set_progress(emscripten::val callback) { g_progress = callback; }
 
-std::vector<std::string> split_lines(const std::string &text) {
-    std::vector<std::string> result;
-    std::string current;
-    for (char c : text) {
-        if (c == '\n') {
-            if (!current.empty())
-                result.push_back(current);
-            current.clear();
-        } else {
-            current.push_back(c);
-        }
-    }
-    if (!current.empty())
-        result.push_back(current);
-    return result;
-}
-
-// Fallback policy for the web UI: if a non-English, non-Chinese string has no
-// translation in Evihcra's table, show the English text rather than the
-// Chinese default.
-std::string ui_text(const std::string &key, const std::string &language) {
-    std::string value = evihcra::text(key, language);
-    if (language != "en" && language != "zh") {
-        if (value == evihcra::text(key, "zh")) {
-            std::string english = evihcra::text(key, "en");
-            if (english != value)
-                return english;
-        }
-    }
-    return value;
-}
-
-std::string web_all_texts(const std::string &keys) {
-    const auto key_list = split_lines(keys);
-    std::ostringstream json;
-    json << "{";
-    bool first_language = true;
-    for (const auto &language : evihcra::languages()) {
-        if (!first_language)
-            json << ",";
-        first_language = false;
-        json << "\"" << evihcra::json_escape(language) << "\":{";
-        bool first_key = true;
-        for (const auto &key : key_list) {
-            if (!first_key)
-                json << ",";
-            first_key = false;
-            json << "\"" << evihcra::json_escape(key) << "\":\""
-                 << evihcra::json_escape(ui_text(key, language)) << "\"";
-        }
-        json << "}";
-    }
-    json << "}";
-    return json.str();
-}
-
 std::string web_info() {
     std::ostringstream json;
     json << "{\"version\":\"" << evihcra::json_escape(EVIHCRA_VERSION)
@@ -285,8 +229,6 @@ EMSCRIPTEN_BINDINGS(evihcra_web) {
     emscripten::function("plan", &web_plan);
     emscripten::function("create", &web_create);
     emscripten::function("decode", &web_decode);
-    emscripten::function("allTexts", &web_all_texts);
-    emscripten::function("text", &ui_text);
     emscripten::function("info", &web_info);
     emscripten::function("languages", &web_languages);
     emscripten::function("languageNames", &web_language_names);

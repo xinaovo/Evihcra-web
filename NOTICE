@@ -1,6 +1,10 @@
-Evihcra / 不压缩包
+Evihcra-web wrapper
+Copyright 2026 xinaovo and contributors
+Wrapper code is licensed under WTFPL. See LICENSE.
+
+Evihcra / 不压缩包 (upstream submodule)
 Copyright 2026 Henglie / EternalBlaze
-Project-authored code is licensed under Apache-2.0. See LICENSE.
+Upstream project-authored code is licensed under Apache-2.0.
 
 Mbed TLS 3.6.5
 Copyright The Mbed TLS Contributors. Individual files retain upstream notices.

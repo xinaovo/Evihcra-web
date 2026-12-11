@@ -30,8 +30,6 @@ interface AnyModule {
     maxOutput: number,
     language: string,
   ): string;
-  allTexts(keys: string): string;
-  text(key: string, language: string): string;
   info(): string;
   languages(): string;
   languageNames(): string;
@@ -62,18 +60,8 @@ function errorResult(id: number, error: string, message = ""): void {
   post({ type: "result", id, json: JSON.stringify({ ok: false, error, message }) });
 }
 
-function localError(id: number, key: string, language: string, detail = ""): void {
-  const module = Module;
-  let message = key;
-  if (module) {
-    try {
-      message = module.text(key, language);
-    } catch {
-      message = key;
-    }
-  }
-  if (detail) message += ` (${detail})`;
-  post({ type: "result", id, json: JSON.stringify({ ok: false, error: key, message }) });
+function localError(id: number, key: string, _language: string, detail = ""): void {
+  post({ type: "result", id, json: JSON.stringify({ ok: false, error: key, message: detail }) });
 }
 
 async function sweepOpfs(): Promise<void> {
@@ -349,16 +337,6 @@ worker.onmessage = async (event: MessageEvent) => {
   }
 
   switch (message.type) {
-    case "texts": {
-      const id = Number(message.id);
-      try {
-        const json = ensureModule().allTexts(String(message.keys || ""));
-        post({ type: "result", id, json });
-      } catch (error) {
-        errorResult(id, "internal", String(error));
-      }
-      return;
-    }
     case "plan":
       await handlePlan(Number(message.id), message.payload as RunPayload);
       return;

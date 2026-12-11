@@ -1,5 +1,5 @@
 import "./styles.css";
-import { I18n, UI_KEYS } from "./i18n";
+import { I18n } from "./i18n";
 import { CoreCancelled, CoreClient, CoreUnavailable } from "./core/client";
 import type {
   CoreInfo,
@@ -20,6 +20,9 @@ const MAX_HEADROOM = 256 * 1024 * 1024;
 const THEME_KEY = "evihcra.theme";
 const ACCENT_KEY = "evihcra.accent";
 const LANGUAGE_KEY = "evihcra.language";
+const WEB_REPOSITORY = "https://github.com/xinaovo/Evihcra-web";
+const WEB_LICENSE = "WTFPL";
+const WEB_LICENSE_URL = "https://spdx.org/licenses/WTFPL.html";
 
 type TargetMode = "percent" | "size" | "maximize" | "pure";
 type TaskKind = "plan" | "create" | "decode";
@@ -890,7 +893,9 @@ function showErrorKey(key: string, vars?: Record<string, string | number>): void
 }
 
 function showResultError(error: { error: string; message?: string }): void {
-  const message = error.message?.trim() || i18n.t(error.error);
+  const message = i18n.has(error.error)
+    ? i18n.t(error.error)
+    : error.message?.trim() || i18n.t("filesystem");
   dom.resultNote.textContent = message;
   showToast(message, "error");
 }
@@ -1348,7 +1353,7 @@ function applyLanguage(): void {
 }
 
 function refreshHelp(): void {
-  dom.helpText.textContent = i18n.t("ui_help");
+  dom.helpText.textContent = i18n.t("web_help_guide");
 }
 
 function fillAbout(info: CoreInfo): void {
@@ -1356,10 +1361,9 @@ function fillAbout(info: CoreInfo): void {
   dom.aboutArch.textContent = info.engine;
   dom.aboutCompiler.textContent = info.compiler;
   dom.aboutBuild.textContent = info.build_date;
-  const repository = info.repository || "https://github.com/Henglie/Evihcra";
-  dom.aboutRepo.textContent = repository.replace(/^https?:\/\//, "");
-  dom.aboutRepo.href = repository;
-  dom.repoLink.href = repository;
+  dom.aboutRepo.textContent = WEB_REPOSITORY.replace(/^https?:\/\//, "");
+  dom.aboutRepo.href = WEB_REPOSITORY;
+  dom.repoLink.href = WEB_REPOSITORY;
   dom.repoLink.textContent = "GitHub ↗";
 }
 
@@ -1381,8 +1385,8 @@ async function copyAboutInfo(): Promise<void> {
     `${i18n.t("architecture")}: ${info.engine}`,
     `${i18n.t("compiler")}: ${info.compiler}`,
     `${i18n.t("build_date")}: ${info.build_date}`,
-    `${i18n.t("repository_label")}: ${info.repository}`,
-    i18n.t("web_license") + ": Apache-2.0",
+    `${i18n.t("repository_label")}: ${WEB_REPOSITORY}`,
+    `${i18n.t("web_license")}: ${WEB_LICENSE} (${WEB_LICENSE_URL})`,
   ].join("\n");
   try {
     await navigator.clipboard.writeText(text);
@@ -1635,9 +1639,7 @@ async function init(): Promise<void> {
   const storedLanguage = storageGet(LANGUAGE_KEY);
   i18n.language = storedLanguage && FALLBACK_NAMES[storedLanguage] ? storedLanguage : "en";
   populateLanguageSelect();
-  refreshTargetUi();
-  refreshQualityUi();
-  refreshFileList();
+  applyLanguage();
   updateOutputName(true);
   dom.customMtime.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
     .toISOString()
@@ -1655,16 +1657,9 @@ async function init(): Promise<void> {
         ? storedLanguage
         : ready.suggestedLanguage || "en";
     i18n.language = ready.languages.includes(preferred) ? preferred : "en";
+    state.ready = true;
     populateLanguageSelect();
     fillAbout(ready.info);
-
-    try {
-      const texts = await client.allTexts(UI_KEYS);
-      i18n.setWasmTexts(texts);
-    } catch {
-      // Core strings are optional for boot; web strings still work.
-    }
-    state.ready = true;
     applyLanguage();
     dom.decodeStatus.textContent = "";
   } catch (error) {
