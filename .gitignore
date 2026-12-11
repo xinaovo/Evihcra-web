@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.vite/
+.DS_Store
+*.log
+
+# Generated Emscripten artifacts (produced by scripts/build-wasm.sh)
+public/wasm/evihcra_web.js
+public/wasm/evihcra_web.wasm
+public/wasm/evihcra_web.worker.js
+public/wasm/evihcra_web.js.mem
+
+# Editor / IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json

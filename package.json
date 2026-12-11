@@ -1,0 +1,19 @@
+{
+  "name": "evihcra-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser build of Evihcra: valid archives that are intentionally larger than the input.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}

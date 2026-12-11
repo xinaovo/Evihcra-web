@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Evihcra makes valid archives that are intentionally larger than the input, entirely in your browser."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Evihcra — larger archives, every byte accounted for</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Evihcra">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M6 4h20v6H12v4h12v6H12v4h14v6H6z" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <h1 data-i18n="app">Evihcra</h1>
+            <p data-i18n="subtitle"></p>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <label class="select-control compact" title="Language">
+            <span class="sr-only" data-i18n="language"></span>
+            <select id="languageSelect" aria-label="Language" data-i18n-aria="language"></select>
+          </label>
+          <label class="select-control compact" title="Theme">
+            <span class="sr-only" data-i18n="theme_label"></span>
+            <select id="themeSelect" aria-label="Theme" data-i18n-aria="theme_label">
+              <option value="system" data-i18n="system"></option>
+              <option value="light" data-i18n="light"></option>
+              <option value="dark" data-i18n="dark"></option>
+            </select>
+          </label>
+          <label class="accent-control" title="Accent">
+            <span class="sr-only" data-i18n="accent"></span>
+            <input id="accentPicker" type="color" value="#6d5dfc" data-i18n-aria="accent" />
+          </label>
+          <button class="icon-btn text-btn" id="helpBtn" type="button" data-i18n="help_menu"></button>
+          <button class="icon-btn text-btn" id="aboutBtn" type="button" data-i18n="about"></button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel files-panel">
+          <div class="panel-head">
+            <h2 data-i18n="files"></h2>
+            <div class="head-actions">
+              <button class="btn small" id="addFilesBtn" type="button" data-i18n="add_files"></button>
+              <button class="btn small" id="addFolderBtn" type="button" data-i18n="add_folder"></button>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone" tabindex="0" role="button">
+            <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14" />
+            </svg>
+            <p data-i18n="drop_hint"></p>
+            <div class="drop-actions">
+              <button class="btn small" type="button" data-action="files" data-i18n="add_files"></button>
+              <button class="btn small" type="button" data-action="folder" data-i18n="add_folder"></button>
+            </div>
+            <small data-i18n="web_drop_empty"></small>
+          </div>
+
+          <div class="list-meta">
+            <span id="itemCount"></span>
+            <span id="totalSize"></span>
+          </div>
+
+          <div class="file-table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th class="check-cell"><input id="selectAll" type="checkbox" aria-label="Select all" data-i18n-aria="select_all" /></th>
+                  <th data-i18n="file_name"></th>
+                  <th class="size-cell" data-i18n="size"></th>
+                  <th class="location-cell" data-i18n="location"></th>
+                </tr>
+              </thead>
+              <tbody id="fileList"></tbody>
+            </table>
+            <div class="empty-list" id="emptyList">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" />
+              </svg>
+              <p data-i18n="ready_short"></p>
+            </div>
+          </div>
+
+          <div class="panel-foot">
+            <button class="btn small ghost" id="removeBtn" type="button" data-i18n="remove"></button>
+            <button class="btn small ghost" id="clearBtn" type="button" data-i18n="clear"></button>
+          </div>
+        </section>
+
+        <section class="panel options-panel">
+          <div class="panel-head">
+            <h2 data-i18n="archive_options"></h2>
+          </div>
+
+          <div class="field">
+            <label for="outputName" data-i18n="web_output_name"></label>
+            <div class="input-with-suffix">
+              <input id="outputName" type="text" spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="formatSelect" data-i18n="format_label"></label>
+              <select id="formatSelect">
+                <option value="zip">ZIP (.zip)</option>
+                <option value="7z">7-Zip (.7z)</option>
+                <option value="gzip">Gzip (.gz)</option>
+                <option value="zlib">Zlib (.zlib)</option>
+                <option value="xz">XZ (.xz)</option>
+                <option value="bz2">Bzip2 (.bz2)</option>
+                <option value="tar.gz">tar + gzip (.tar.gz)</option>
+                <option value="tar.xz">tar + xz (.tar.xz)</option>
+                <option value="tar.zlib">tar + zlib (.tar.zlib)</option>
+                <option value="tar.bz2">tar + bzip2 (.tar.bz2)</option>
+                <option value="br">Brotli / Bloatli (.br)</option>
+                <option value="tar.br">tar + Bloatli (.tar.br)</option>
+                <option value="docx">Word document (.docx)</option>
+                <option value="xlsx">Excel workbook (.xlsx)</option>
+                <option value="pptx">PowerPoint (.pptx)</option>
+              </select>
+            </div>
+            <div class="field" id="codecField">
+              <label for="codecSelect" data-i18n="codec_short"></label>
+              <select id="codecSelect"></select>
+            </div>
+          </div>
+
+          <div class="field" id="qualityField" hidden>
+            <label for="qualityRange" data-i18n="bloatli_level"></label>
+            <div class="range-row">
+              <input id="qualityRange" type="range" min="0" max="11" step="1" value="11" />
+              <output id="qualityValue" for="qualityRange">11</output>
+            </div>
+          </div>
+
+          <fieldset class="target-box">
+            <legend data-i18n="target_value"></legend>
+            <div class="segmented" role="radiogroup">
+              <label>
+                <input type="radio" name="targetMode" value="percent" checked />
+                <span data-i18n="web_target_percent"></span>
+              </label>
+              <label>
+                <input type="radio" name="targetMode" value="size" />
+                <span data-i18n="web_target_size"></span>
+              </label>
+              <label>
+                <input type="radio" name="targetMode" value="maximize" />
+                <span data-i18n="maximum"></span>
+              </label>
+              <label>
+                <input type="radio" name="targetMode" value="pure" />
+                <span data-i18n="web_target_pure"></span>
+              </label>
+            </div>
+
+            <div class="target-row" id="ratioRow">
+              <input id="ratioInput" type="number" min="0.01" step="0.1" value="300" inputmode="decimal" />
+              <span class="suffix">%</span>
+              <small data-i18n="ratio_brief"></small>
+            </div>
+
+            <div class="target-row" id="sizeRow" hidden>
+              <input id="sizeInput" type="number" min="1" step="any" value="10" inputmode="decimal" />
+              <select id="sizeUnit">
+                <option value="1">B</option>
+                <option value="1024">KiB</option>
+                <option value="1048576" selected>MiB</option>
+                <option value="1073741824">GiB</option>
+                <option value="1000">KB</option>
+                <option value="1000000">MB</option>
+                <option value="1000000000">GB</option>
+              </select>
+              <small data-i18n="size_brief"></small>
+            </div>
+
+            <div class="target-row" id="pureRow" hidden>
+              <small data-i18n="web_pure_hint"></small>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="encryptionSelect" data-i18n="encryption_label"></label>
+              <select id="encryptionSelect"></select>
+            </div>
+            <div class="field">
+              <label for="mtimeSelect" data-i18n="mtime_short"></label>
+              <select id="mtimeSelect">
+                <option value="source" data-i18n="mtime_source"></option>
+                <option value="now" data-i18n="mtime_now"></option>
+                <option value="custom" data-i18n="mtime_custom"></option>
+                <option value="fixed" data-i18n="mtime_fixed"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="customMtimeField" hidden>
+            <label for="customMtime" data-i18n="mtime_custom_short"></label>
+            <input id="customMtime" type="datetime-local" step="1" />
+          </div>
+
+          <div class="field" id="passwordField" hidden>
+            <label for="passwordInput" data-i18n="password_label"></label>
+            <div class="password-row">
+              <input id="passwordInput" type="password" autocomplete="new-password" spellcheck="false" />
+              <button class="btn small ghost" id="passwordToggle" type="button"></button>
+            </div>
+            <small data-i18n="password_not_saved"></small>
+            <small class="warning" id="passwordWarning" data-i18n="zip_password_ascii" hidden></small>
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary" id="previewBtn" type="button" data-i18n="preview"></button>
+            <button class="btn accent" id="createBtn" type="button" data-i18n="create"></button>
+            <button class="btn danger" id="cancelBtn" type="button" data-i18n="cancel" hidden></button>
+          </div>
+
+          <div class="progress-wrap" id="progressWrap" hidden>
+            <div class="progress-head">
+              <span id="progressLabel" data-i18n="working"></span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <p data-i18n="web_running_hint"></p>
+          </div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-head">
+            <h2 data-i18n="result"></h2>
+            <div class="badge-row" id="resultBadges"></div>
+          </div>
+
+          <div class="empty-state" id="resultEmpty">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" />
+            </svg>
+            <p data-i18n="ready_short"></p>
+          </div>
+
+          <div class="result-content" id="resultContent" hidden>
+            <div class="stat-grid">
+              <div class="stat">
+                <span data-i18n="original_short"></span>
+                <strong id="statOriginal">—</strong>
+              </div>
+              <div class="stat">
+                <span data-i18n="archive_size"></span>
+                <strong id="statArchive">—</strong>
+              </div>
+              <div class="stat">
+                <span data-i18n="actual_ratio"></span>
+                <strong id="statRatio">—</strong>
+              </div>
+              <div class="stat">
+                <span data-i18n="difference"></span>
+                <strong id="statDifference">—</strong>
+              </div>
+            </div>
+            <div class="result-actions">
+              <span class="result-note" id="resultNote"></span>
+              <button class="btn accent" id="downloadBtn" type="button" data-i18n="web_download" hidden></button>
+            </div>
+          </div>
+
+          <div class="limit-info" id="limitInfo"></div>
+        </section>
+
+        <section class="panel decode-panel">
+          <div class="panel-head">
+            <h2 data-i18n="web_decode_title"></h2>
+          </div>
+          <p class="muted" data-i18n="web_decode_hint"></p>
+          <div class="decode-controls">
+            <input id="decodeFile" type="file" accept=".br,application/x-brotli" />
+            <button class="btn small" id="verifyBtn" type="button" data-i18n="web_verify"></button>
+            <button class="btn small accent" id="decompressBtn" type="button" data-i18n="web_decompress"></button>
+          </div>
+          <div class="decode-status" id="decodeStatus"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" />
+          </svg>
+        </span>
+        <span data-i18n="web_local_note"></span>
+        <span class="footer-storage" id="storageInfo"></span>
+      </footer>
+    </div>
+
+    <dialog class="modal" id="helpDialog">
+      <div class="modal-head">
+        <h2 data-i18n="help_menu"></h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+      </div>
+      <pre class="help-text" id="helpText"></pre>
+      <div class="modal-foot">
+        <button class="btn primary" type="button" data-close data-i18n="close"></button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="aboutDialog">
+      <div class="modal-head">
+        <h2 data-i18n="about_title"></h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
+      </div>
+      <div class="about-body">
+        <div class="about-mark" aria-hidden="true">E</div>
+        <p class="about-tagline" data-i18n="subtitle"></p>
+        <dl class="about-grid">
+          <dt data-i18n="version_label"></dt>
+          <dd id="aboutVersion">—</dd>
+          <dt data-i18n="architecture"></dt>
+          <dd id="aboutArch">—</dd>
+          <dt data-i18n="compiler"></dt>
+          <dd id="aboutCompiler">—</dd>
+          <dt data-i18n="build_date"></dt>
+          <dd id="aboutBuild">—</dd>
+          <dt data-i18n="repository_label"></dt>
+          <dd><a id="aboutRepo" href="#" target="_blank" rel="noreferrer">—</a></dd>
+          <dt data-i18n="web_license"></dt>
+          <dd>Apache-2.0</dd>
+        </dl>
+        <div class="about-actions">
+          <button class="btn small" id="copyInfoBtn" type="button" data-i18n="copy_info"></button>
+          <a class="btn small ghost" id="repoLink" href="#" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+        <p class="muted" data-i18n="author_line"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" type="button" data-close data-i18n="close"></button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <input type="file" id="filePicker" multiple hidden />
+    <input type="file" id="folderPicker" webkitdirectory multiple hidden />
+  </body>
+</html>
