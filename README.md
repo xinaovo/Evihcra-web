@@ -74,6 +74,8 @@ npm run preview
 # open the site once, then enable "Offline" in DevTools → Network and reload
 ```
 
+If an older service-worker build is stuck on an origin, unregister it once in **DevTools → Application → Service Workers → Unregister** (or clear site data), then reload. New deployments otherwise update through the normal service-worker install/activate cycle.
+
 ## Deployment (Cloudflare Workers)
 
 `.github/workflows/deploy.yml` builds the WASM core and site on every push/PR, then deploys `dist/` to a Cloudflare Workers static-assets Worker on `main`.
