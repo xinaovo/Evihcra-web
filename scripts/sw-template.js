@@ -5,7 +5,9 @@
 
 const CACHE_NAME = __CACHE_NAME__;
 const PRECACHE_URLS = __PRECACHE_URLS__;
-const INDEX_URL = new URL("index.html", self.registration.scope).href;
+// The root URL returns index.html without a redirect on static hosts such as
+// Cloudflare Workers; caching /index.html would store a redirected response.
+const INDEX_URL = new URL("./", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -59,7 +61,12 @@ self.addEventListener("fetch", (event) => {
       // a future asset that was not part of the manifest.
       try {
         const response = await fetch(request);
-        if (response && response.status === 200 && response.type === "basic") {
+        if (
+          response &&
+          response.status === 200 &&
+          response.type === "basic" &&
+          !response.redirected
+        ) {
           const cache = await caches.open(CACHE_NAME);
           void cache.put(request, response.clone());
         }

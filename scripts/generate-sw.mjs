@@ -23,21 +23,23 @@ function walk(directory) {
   return result;
 }
 
-const files = walk(dist)
+const allFiles = walk(dist);
+if (!allFiles.some((file) => relative(dist, file) === "index.html")) {
+  throw new Error("dist/index.html is missing; run Vite before generating sw.js");
+}
+
+const files = allFiles
   .filter((file) => {
     const name = relative(dist, file).split(sep).join("/");
     return (
       name !== "sw.js" &&
+      name !== "index.html" &&
       !name.endsWith(".map") &&
       !name.endsWith(".DS_Store") &&
       !name.endsWith("~")
     );
   })
   .sort();
-
-if (!files.some((file) => relative(dist, file) === "index.html")) {
-  throw new Error("dist/index.html is missing; run Vite before generating sw.js");
-}
 
 const hash = createHash("sha256");
 for (const file of files) {
@@ -47,7 +49,10 @@ for (const file of files) {
   hash.update("\n");
 }
 const cacheName = `evihcra-web-${hash.digest("hex").slice(0, 16)}`;
-const urls = files.map((file) => `./${relative(dist, file).split(sep).join("/")}`);
+// Cache the directory root rather than index.html: static hosts commonly
+// redirect /index.html -> /, and caching a redirected response breaks offline
+// navigation in some browsers.
+const urls = ["./", ...files.map((file) => `./${relative(dist, file).split(sep).join("/")}`)];
 
 const template = readFileSync(templatePath, "utf8");
 const serviceWorker = template
