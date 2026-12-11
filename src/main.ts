@@ -1609,6 +1609,14 @@ function wireEvents(): void {
   dom.verifyBtn.addEventListener("click", () => void doDecode(true));
   dom.decompressBtn.addEventListener("click", () => void doDecode(false));
 
+  // The application logo is decorative; never let it become a drag source that
+  // could be dropped onto the file picker or the drop zone.
+  document.addEventListener("dragstart", (event) => {
+    if (event.target instanceof Element && event.target.closest(".brand, .about-mark")) {
+      event.preventDefault();
+    }
+  });
+
   const prevent = (event: DragEvent): void => {
     event.preventDefault();
   };

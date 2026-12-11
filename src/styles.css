@@ -170,6 +170,14 @@ a:hover {
   gap: 13px;
   color: inherit;
   min-width: 0;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.brand img,
+.about-mark img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .brand:hover {
