@@ -371,7 +371,7 @@ a:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .panel {
@@ -390,19 +390,36 @@ a:hover {
   grid-row: 1;
 }
 
-.options-panel {
+/* Archive options and Archive result share the right column. The result panel
+   grows to fill the column so its bottom edge lines up with the file panel. */
+.options-stack {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.options-stack .options-panel,
+.options-stack .result-panel {
+  grid-column: auto;
+  grid-row: auto;
 }
 
 .result-panel {
-  grid-column: 1;
-  grid-row: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-panel .limit-info {
+  margin-top: auto;
 }
 
 .decode-panel {
   grid-column: 1 / -1;
-  grid-row: 3;
+  grid-row: 2;
 }
 
 .panel-head {
@@ -1016,7 +1033,7 @@ a:hover {
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -1032,11 +1049,10 @@ a:hover {
   display: block;
   color: var(--muted);
   font-size: 0.7rem;
+  line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .stat strong {
@@ -1354,15 +1370,14 @@ a:hover {
   }
 
   .files-panel,
-  .options-panel,
-  .result-panel,
+  .options-stack,
   .decode-panel {
     grid-column: 1;
     grid-row: auto;
   }
 
-  .options-panel {
-    grid-row: auto;
+  .result-panel {
+    flex: none;
   }
 
   .stat-grid {
