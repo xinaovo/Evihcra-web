@@ -83,7 +83,7 @@ Mirror Evihcra’s capabilities cleanly in a lightweight single-page layout:
 
 ---
 
-## 6. CI/CD & Deployment (GitHub Actions → Cloudflare Pages)
+## 6. CI/CD & Deployment (GitHub Actions → Cloudflare Workers)
 
 - **GitHub Actions Workflow:**
   1. Checkout repository with submodule (`submodules: recursive`).
@@ -91,5 +91,5 @@ Mirror Evihcra’s capabilities cleanly in a lightweight single-page layout:
   3. Build Evihcra WASM artifact (`emcmake cmake` + `cmake --build`).
   4. Place/bundle the generated `.js` + `.wasm` assets where Vite serves/bundles them cleanly (e.g., Worker-compatible asset import).
   5. Run `npm ci` and `npm run build` (Vite production build into `dist/`).
-  6. Deploy `dist/` to **Cloudflare Pages** (e.g., `cloudflare/wrangler-action` with `pages deploy dist --project-name=...`, using repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
-- **No Special Isolation Headers Needed:** Because the Worker uses single-threaded WASM + `WORKERFS` + Custom Sync OPFS (no `SharedArrayBuffer`), Cloudflare Pages does not need custom `COOP`/`COEP` headers to run.
+  6. Deploy `dist/` to **Cloudflare Workers** as a static-assets Worker (e.g., `cloudflare/wrangler-action` with `deploy`, using repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; configure assets in `wrangler.jsonc`).
+- **No Special Isolation Headers Needed:** Because the Worker uses single-threaded WASM + `WORKERFS` + Custom Sync OPFS (no `SharedArrayBuffer`), Cloudflare Workers does not need custom `COOP`/`COEP` headers to run.

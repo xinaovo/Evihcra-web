@@ -57,20 +57,29 @@ npm run build          # type-check + Vite build into dist/
 npm run preview
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers)
 
-`.github/workflows/deploy.yml` builds the WASM core and site on every push/PR and deploys `dist/` on `main` using Wrangler.
+`.github/workflows/deploy.yml` builds the WASM core and site on every push/PR, then deploys `dist/` to a Cloudflare Workers static-assets Worker on `main`.
+
+`wrangler.jsonc` describes the Worker (`evihcra-web`) and points its static assets at `./dist`. There is no Worker script to maintain: Wrangler publishes an assets-only Worker.
 
 Repository secrets:
 
-- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_API_TOKEN` — needs **Workers Scripts: Edit** access
 - `CLOUDFLARE_ACCOUNT_ID`
 
 Optional repository variable:
 
-- `CLOUDFLARE_PAGES_PROJECT` (defaults to `evihcra`)
+- `CLOUDFLARE_WORKER_NAME` (defaults to `evihcra-web`)
 
-No custom response headers are needed. OPFS requires a secure context, which Cloudflare Pages provides over HTTPS (and `localhost` provides during development).
+To deploy manually:
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+Wrangler prints the `*.workers.dev` URL after deployment. Add a custom domain or route in the Cloudflare dashboard if needed. No custom response headers are required: Workers serves the site over HTTPS, and OPFS only needs a secure context (`localhost` also works locally).
 
 ## Browser notes
 
@@ -95,7 +104,9 @@ src/
   i18n.ts               all UI translations (core + web-specific labels)
   styles.css            handwritten CSS, themes, RTL, responsive layout
 scripts/build-wasm.sh   emcmake/cmake build + copy to public/wasm
+public/icon.png         Evihcra application icon
 public/wasm/            generated Emscripten assets (gitignored)
+wrangler.jsonc          Cloudflare Workers static-assets configuration
 ```
 
 ## License

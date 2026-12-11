@@ -11,7 +11,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: workers-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -51,20 +51,20 @@ jobs:
       - name: Build production site
         run: npm run build
 
-      - name: Upload Pages artifact
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: evihcra-web-dist
           path: dist
           if-no-files-found: error
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
           command: >-
-            pages deploy dist
-            --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'evihcra' }}
-            --branch=${{ github.ref_name }}
+            deploy
+            --name=${{ vars.CLOUDFLARE_WORKER_NAME || 'evihcra-web' }}
