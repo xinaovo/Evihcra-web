@@ -27,6 +27,11 @@ const WEB_LICENSE_URL = "https://spdx.org/licenses/WTFPL.html";
 type TargetMode = "percent" | "size" | "maximize" | "pure";
 type TaskKind = "plan" | "create" | "decode";
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+}
+
 interface FormatInfo {
   ext: string;
   codecs: string[];
@@ -228,6 +233,7 @@ const state = {
 
 const i18n = new I18n();
 const client = new CoreClient();
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
 
 /* ------------------------------------------------------------------------- */
 /* DOM helpers                                                               */
@@ -242,6 +248,7 @@ function byId<T extends HTMLElement>(id: string): T {
 const dom = {
   languageSelect: byId<HTMLSelectElement>("languageSelect"),
   themeSelect: byId<HTMLSelectElement>("themeSelect"),
+  installBtn: byId<HTMLButtonElement>("installBtn"),
   accentPicker: byId<HTMLInputElement>("accentPicker"),
   helpBtn: byId<HTMLButtonElement>("helpBtn"),
   aboutBtn: byId<HTMLButtonElement>("aboutBtn"),
@@ -1421,6 +1428,14 @@ function applyAccent(color: string): void {
   storageSet(ACCENT_KEY, color);
 }
 
+function registerServiceWorker(): void {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  const scriptUrl = new URL("sw.js", document.baseURI).href;
+  navigator.serviceWorker
+    .register(scriptUrl, { updateViaCache: "none" })
+    .catch((error) => console.warn("Service worker registration failed", error));
+}
+
 /* ------------------------------------------------------------------------- */
 /* Event wiring                                                              */
 /* ------------------------------------------------------------------------- */
@@ -1442,6 +1457,30 @@ function wireEvents(): void {
 
   dom.themeSelect.addEventListener("change", () => applyTheme(dom.themeSelect.value));
   dom.accentPicker.addEventListener("input", () => applyAccent(dom.accentPicker.value));
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    if (!window.matchMedia("(display-mode: standalone)").matches) {
+      dom.installBtn.hidden = false;
+    }
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    dom.installBtn.hidden = true;
+  });
+  dom.installBtn.addEventListener("click", async () => {
+    const prompt = deferredInstallPrompt;
+    if (!prompt) return;
+    deferredInstallPrompt = null;
+    dom.installBtn.hidden = true;
+    try {
+      await prompt.prompt();
+      await prompt.userChoice;
+    } catch {
+      // The browser may reject a prompt that is no longer valid.
+    }
+  });
 
   dom.helpBtn.addEventListener("click", () => openDialog(dom.helpDialog));
   dom.aboutBtn.addEventListener("click", () => openDialog(dom.aboutDialog));
@@ -1650,9 +1689,13 @@ async function init(): Promise<void> {
   dom.customMtime.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
     .toISOString()
     .slice(0, 19);
+  wireEvents();
+  registerServiceWorker();
+  if (window.matchMedia("(display-mode: standalone)").matches) {
+    dom.installBtn.hidden = true;
+  }
   state.limits = await computeLimits();
   paintStorage();
-  wireEvents();
 
   try {
     const ready = await client.waitReady();

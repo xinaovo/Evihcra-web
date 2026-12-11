@@ -15,7 +15,8 @@ Everything runs locally: input files are mounted read-only in a Web Worker, the 
 - Source / now / fixed / custom archive timestamps.
 - Preview size with original bytes, archive bytes, actual ratio, target difference, and ZIP64/TAR/Office badges.
 - Bloatli verify and decompress/download for `.br` / `.tar.br`.
-- Eight languages from Evihcra's own `text(key, lang)` table, with RTL layout for Arabic, plus light/dark/system themes and a custom accent color.
+- Eight languages (all UI strings live in `src/i18n.ts`), with RTL layout for Arabic, plus light/dark/system themes and a custom accent color.
+- Installable PWA with **full offline support**: after the first production load/install, the app shell, worker, WASM core and icons are precached, so archive creation and Bloatli decoding work with no network at all.
 - Cancel by terminating the worker; the next worker start sweeps partial OPFS outputs.
 
 ## Architecture
@@ -53,8 +54,24 @@ Then open the printed Vite URL. `npm run dev` does not build the WASM core autom
 Production:
 
 ```bash
-npm run build          # type-check + Vite build into dist/
+npm run build          # type-check + Vite build + generate dist/sw.js
 npm run preview
+```
+
+## PWA / offline
+
+- `public/manifest.webmanifest` plus generated 192/512/maskable icons make the site installable.
+- `scripts/generate-sw.mjs` runs after every production build, fingerprints `dist/`, and writes a `dist/sw.js` whose precache list includes the HTML shell, CSS/JS, worker chunk, Emscripten glue, `.wasm` core, manifest and icons.
+- The service worker uses cache-first navigation and asset responses, `skipWaiting()` + `clients.claim()`, and deletes older `evihcra-web-*` caches on activation.
+- Registration only happens in production builds (`npm run preview` or deployed site). The **Install app** button appears when the browser fires `beforeinstallprompt`.
+- After installation, all processing remains local: OPFS handles archive output, WASM does the encoding, and the service worker supplies the app itself. No network request is needed.
+
+To verify offline support locally:
+
+```bash
+npm run build
+npm run preview
+# open the site once, then enable "Offline" in DevTools → Network and reload
 ```
 
 ## Deployment (Cloudflare Workers)
@@ -104,7 +121,11 @@ src/
   i18n.ts               all UI translations (core + web-specific labels)
   styles.css            handwritten CSS, themes, RTL, responsive layout
 scripts/build-wasm.sh   emcmake/cmake build + copy to public/wasm
+scripts/generate-sw.mjs generates the precache service worker after Vite build
+scripts/sw-template.js  service worker template used by generate-sw.mjs
 public/icon.png         Evihcra application icon
+public/icons/           PWA / Apple touch icons
+public/manifest.webmanifest
 public/wasm/            generated Emscripten assets (gitignored)
 wrangler.jsonc          Cloudflare Workers static-assets configuration
 ```

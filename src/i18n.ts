@@ -164,6 +164,7 @@ const CORE_STRINGS: Record<string, Record<string, string>> = {
 type WebStrings = Record<string, string>;
 
 const en: WebStrings = {
+  web_install: "Install app",
   web_local_note: "Everything runs locally in your browser. No files are uploaded.",
   web_target_percent: "Percentage",
   web_target_size_title: "Target Size",
@@ -214,6 +215,7 @@ Everything runs locally — no files are uploaded. ZIP passwords require printab
 };
 
 const zh: WebStrings = {
+  web_install: "安装应用",
   web_local_note: "所有处理都在浏览器本地完成，文件不会上传。",
   web_target_percent: "比例",
   web_target_size_title: "目标大小",
@@ -263,6 +265,7 @@ Bloatli：将 .br 或 .tar.br 文件放入下方面板即可校验或解压。
 };
 
 const ja: WebStrings = {
+  web_install: "アプリをインストール",
   web_local_note: "処理はすべてブラウザ内で完結し、ファイルはアップロードされません。",
   web_target_percent: "比率",
   web_target_size_title: "目標サイズ",
@@ -313,6 +316,7 @@ Bloatli：下のパネルに .br / .tar.br を追加すると検証または解�
 };
 
 const ko: WebStrings = {
+  web_install: "앱 설치",
   web_local_note: "모든 처리는 브라우저에서 이루어지며 파일은 업로드되지 않습니다.",
   web_target_percent: "비율",
   web_target_size_title: "목표 크기",
@@ -363,6 +367,7 @@ Bloatli: 아래 패널에 .br 또는 .tar.br 파일을 추가하면 검증하거
 };
 
 const fr: WebStrings = {
+  web_install: "Installer l’app",
   web_local_note: "Tout s'exécute dans votre navigateur. Aucun fichier n'est envoyé.",
   web_target_percent: "Pourcentage",
   web_target_size_title: "Taille cible",
@@ -414,6 +419,7 @@ Tout s’exécute localement ; aucun fichier n’est envoyé. Les mots de passe 
 };
 
 const ru: WebStrings = {
+  web_install: "Установить приложение",
   web_local_note: "Всё выполняется в браузере. Файлы никуда не отправляются.",
   web_target_percent: "Процент",
   web_target_size_title: "Целевой размер",
@@ -464,6 +470,7 @@ Bloatli: перетащите файл .br или .tar.br в панель ниж
 };
 
 const ar: WebStrings = {
+  web_install: "تثبيت التطبيق",
   web_local_note: "تتم كل المعالجة داخل متصفحك. لا يتم رفع أي ملفات.",
   web_target_percent: "النسبة",
   web_target_size_title: "الحجم المستهدف",
@@ -514,6 +521,7 @@ Bloatli: أضف ملف .br أو .tar.br إلى اللوحة أدناه للتح�
 };
 
 const tr: WebStrings = {
+  web_install: "Uygulamayı yükle",
   web_local_note: "Her şey tarayıcınızda çalışır. Dosyalar yüklenmez.",
   web_target_percent: "Yüzde",
   web_target_size_title: "Hedef Boyut",
