@@ -66,5 +66,5 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: >-
             pages deploy dist
-            --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'evihcra-web' }}
+            --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'evihcra' }}
             --branch=${{ github.ref_name }}

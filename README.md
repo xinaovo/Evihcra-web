@@ -68,7 +68,7 @@ Repository secrets:
 
 Optional repository variable:
 
-- `CLOUDFLARE_PAGES_PROJECT` (defaults to `evihcra-web`)
+- `CLOUDFLARE_PAGES_PROJECT` (defaults to `evihcra`)
 
 No custom response headers are needed. OPFS requires a secure context, which Cloudflare Pages provides over HTTPS (and `localhost` provides during development).
 
