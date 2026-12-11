@@ -388,6 +388,8 @@ a:hover {
 .files-panel {
   grid-column: 1;
   grid-row: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Archive options and Archive result share the right column. The result panel
@@ -605,10 +607,13 @@ a:hover {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--field);
+  display: flex;
+  flex-direction: column;
 }
 
 .file-table {
   width: 100%;
+  flex: 0 0 auto;
   border-collapse: collapse;
   table-layout: fixed;
 }
@@ -710,12 +715,18 @@ a:hover {
 }
 
 .file-table-wrap {
-  max-height: 360px;
+  flex: 1 1 auto;
+  min-height: 180px;
   overflow: auto;
+}
+
+.files-panel.is-empty .file-table {
+  display: none;
 }
 
 .empty-list {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1378,6 +1389,11 @@ a:hover {
 
   .result-panel {
     flex: none;
+  }
+
+  .file-table-wrap {
+    flex: 0 0 auto;
+    max-height: 360px;
   }
 
   .stat-grid {

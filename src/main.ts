@@ -254,6 +254,7 @@ const dom = {
   aboutBtn: byId<HTMLButtonElement>("aboutBtn"),
   addFilesBtn: byId<HTMLButtonElement>("addFilesBtn"),
   addFolderBtn: byId<HTMLButtonElement>("addFolderBtn"),
+  filesPanel: byId<HTMLElement>("filesPanel"),
   dropzone: byId<HTMLDivElement>("dropzone"),
   itemCount: byId<HTMLSpanElement>("itemCount"),
   totalSize: byId<HTMLSpanElement>("totalSize"),
@@ -743,6 +744,7 @@ function refreshFileList(): void {
   }
 
   dom.emptyList.hidden = state.items.length > 0;
+  dom.filesPanel.classList.toggle("is-empty", state.items.length === 0);
   const total = state.items.reduce((sum, item) => sum + item.size, 0);
   dom.itemCount.textContent = i18n.t("item_count", { count: state.items.length });
   dom.totalSize.textContent = formatBytes(total);
