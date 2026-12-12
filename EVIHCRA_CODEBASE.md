@@ -1,7 +1,7 @@
 # Evihcra Codebase Summary (for Coding Agent)
 
 - **Upstream Repository:** `Henglie/Evihcra` (`git@github.com:Henglie/Evihcra.git`)
-- **Version:** `0.1.3` (from `VERSION`)
+- **Version:** `0.1.4` (from `VERSION`)
 - **License:** Apache-2.0 (`LICENSE`; third-party embedded licenses in `NOTICE`, `third_party/mbedtls/LICENSE`, `third_party/brotli/LICENSE`)
 - **Language Standard:** C++17 (`CMAKE_CXX_STANDARD 17`, `CMAKE_CXX_EXTENSIONS OFF`) + C libraries in `third_party/`
 
@@ -9,7 +9,7 @@
 
 ## 1. Purpose & Core Behavior
 
-Evihcra creates **valid, standard-extractable archives that are intentionally larger than the original inputs** without appending junk or padding bytes. Instead, it expands streams using valid encoder constructs (e.g., wide DEFLATE dynamic Huffman headers, 1-byte LZMA2 chunks, multi-stream 4-filter XZ, BZip2 domino-chain tables, and Bloatli RFC 7932 Brotli meta-blocks). It also validates and decodes `.br` and `.tar.br` files via Google's Brotli decoder.
+Evihcra creates **valid, standard-extractable archives that are intentionally larger than the original inputs** without appending junk or padding bytes. Instead, it expands streams using valid encoder constructs (e.g., wide DEFLATE dynamic Huffman headers, including mixed 9–14-bit base widths with 15-bit fat blocks, 1-byte LZMA2 chunks, multi-stream 4-filter XZ, BZip2 domino-chain tables, and Bloatli RFC 7932 Brotli meta-blocks). It also validates and decodes `.br` and `.tar.br` files via Google's Brotli decoder.
 
 ---
 
@@ -43,7 +43,7 @@ Defined in `CMakeLists.txt`:
 | `src/core/internal.hpp` | Byte helpers (`append`, `le`, `be32`, `add64`, `mul64`, `align64`), `random_bytes()`, `utf16le()` |
 | `src/core/stream.hpp`, `stream.cpp` | `StreamBufferSize` (64 KiB), `Source`, `Sink`, `Checksums` (CRC-32 + Adler-32), `FileSource`, `AtomicOutput`, `BufferedSink`, `stream_copy()`, `linklike()`, `file_mtime_unix()` |
 | `src/core/codec_io.hpp` | `BitWriter`, `Reader`, `VectorSink`, canonical Huffman `codes()` |
-| `src/core/codec.cpp` | Planners & streaming encoders for `deflate`, `lzma2`, `xz`, `bzip2`, `gzip`; `Control::check()`; `utf8()`, `crc32()`, `adler32()` |
+| `src/core/codec.cpp` | Planners & streaming encoders for `deflate` (including mixed-width/fat-block DEFLATE planning), `lzma2`, `xz`, `bzip2`, `gzip`; `Control::check()`; `utf8()`, `crc32()`, `adler32()` |
 | `src/core/bloatli.cpp` | RFC 7932 Brotli expansion planner/encoder (`plan_bloatli`, `plan_bloatli_dictionary`, `stream_bloatli`) for levels `0..11` |
 | `src/core/bloatli_decode.cpp` | `decode_bloatli()` using `BrotliDecoderDecompressStream` |
 | `src/core/archive.cpp` | `validate()`, `collect()`, `resolve_timestamps()`, `TarSource`, `make_zip()` (auto ZIP64), `make_seven()`, `make_wrapper()`, `plan_archive()`, `create_archive()`, `parse_byte_size()`, `plan_json()` |
