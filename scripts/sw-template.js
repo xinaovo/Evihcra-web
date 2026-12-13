@@ -9,11 +9,32 @@ const PRECACHE_URLS = __PRECACHE_URLS__;
 // Cloudflare Workers; caching /index.html would store a redirected response.
 const INDEX_URL = new URL("./", self.registration.scope).href;
 
+async function precache() {
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.all(
+    PRECACHE_URLS.map(async (url) => {
+      const response = await fetch(new Request(url, { cache: "reload" }));
+      if (!response.ok) {
+        throw new Error(`Precache failed for ${url}: ${response.status}`);
+      }
+
+      // Construct a fresh response so redirected HTML pages (for example
+      // /notice.html -> /notice on Cloudflare) are not stored with
+      // response.redirected = true. Returning a redirected response from a
+      // navigation fetch handler causes ERR_FAILED in Chromium.
+      const body = await response.arrayBuffer();
+      const headers = new Headers();
+      const contentType = response.headers.get("content-type");
+      if (contentType) headers.set("content-type", contentType);
+      await cache.put(url, new Response(body, { status: 200, headers }));
+    }),
+  );
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(PRECACHE_URLS);
+      await precache();
       await self.skipWaiting();
     })(),
   );
@@ -45,8 +66,20 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(
       (async () => {
-        const cached = await caches.match(INDEX_URL);
-        return cached || fetch(request);
+        // Serve the exact precached page when possible (for example
+        // notice.html), otherwise fall back to the application shell.
+        const cached = await caches.match(request);
+        if (cached) return cached;
+
+        // Static hosts often rewrite /notice.html -> /notice. Map extensionless
+        // navigation back to the precached HTML file.
+        const url = new URL(request.url);
+        if (!url.pathname.endsWith("/") && !/\.[^/]+$/.test(url.pathname)) {
+          const html = await caches.match(new URL(`${url.pathname}.html`, url.origin).href);
+          if (html) return html;
+        }
+
+        return (await caches.match(INDEX_URL)) || fetch(request);
       })(),
     );
     return;

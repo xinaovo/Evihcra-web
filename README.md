@@ -17,6 +17,7 @@ Everything runs locally: input files are mounted read-only in a Web Worker, the 
 - Bloatli verify and decompress/download for `.br` / `.tar.br`.
 - Eight languages (all UI strings live in `src/i18n.ts`), with RTL layout for Arabic, plus light/dark/system themes and a custom accent color.
 - Installable PWA with **full offline support**: after the first production load/install, the app shell, worker, WASM core and icons are precached, so archive creation and Bloatli decoding work with no network at all.
+- About dialog includes an independence/non-affiliation disclaimer and a link to a dedicated **Upstream NOTICE** page reproducing `Evihcra/NOTICE`.
 - Cancel by terminating the worker; the next worker start sweeps partial OPFS outputs.
 
 ## Architecture
@@ -61,8 +62,8 @@ npm run preview
 ## PWA / offline
 
 - `public/manifest.webmanifest` plus generated 192/512/maskable icons make the site installable.
-- `scripts/generate-sw.mjs` runs after every production build, fingerprints `dist/`, and writes a `dist/sw.js` whose precache list includes the HTML shell, CSS/JS, worker chunk, Emscripten glue, `.wasm` core, manifest and icons.
-- The service worker uses cache-first navigation and asset responses, `skipWaiting()` + `clients.claim()`, and deletes older `evihcra-web-*` caches on activation.
+- `scripts/generate-sw.mjs` runs after every production build, fingerprints `dist/`, and writes a `dist/sw.js` whose precache list includes the app shell, the Upstream NOTICE page, CSS/JS, worker chunk, Emscripten glue, `.wasm` core, manifest and icons.
+- The service worker reconstructs clean precache responses so hosts that redirect `*.html` do not break offline navigation, uses cache-first navigation/assets, `skipWaiting()` + `clients.claim()`, and deletes older `evihcra-web-*` caches on activation.
 - Registration only happens in production builds (`npm run preview` or deployed site). The **Install app** button appears when the browser fires `beforeinstallprompt`.
 - After installation, all processing remains local: OPFS handles archive output, WASM does the encoding, and the service worker supplies the app itself. No network request is needed.
 
@@ -116,8 +117,10 @@ wasm/
   src/evihcra_fs.js     WORKERFS-compatible input + sync OPFS output FS
   src/getrandom.cpp     Web Crypto getrandom shim
   src/link_shim.cpp     non-overwriting link() -> rename() shim
+notice.html             Upstream NOTICE subpage
 src/
   main.ts               UI, options, preview/create/cancel, decode, i18n wiring
+  notice.ts             renders the upstream NOTICE on the subpage
   core/worker.ts        module worker: OPFS lifecycle + WASM calls
   core/client.ts        typed worker RPC client
   i18n.ts               all UI translations (core + web-specific labels)

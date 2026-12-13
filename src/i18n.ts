@@ -202,6 +202,9 @@ const en: WebStrings = {
   web_bytes: "bytes",
   web_commit: "Commit",
   web_build_time: "Build Time (UTC)",
+  web_upstream_notice: "Upstream NOTICE",
+  web_disclaimer:
+    "Evihcra-web is an independent community project. It is not affiliated with, endorsed by, or maintained by the original Evihcra project.",
   repository_label: "Public Repository",
   author_line: "Authors: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Add files or folders. You can also drag and drop them here.
@@ -253,6 +256,9 @@ const zh: WebStrings = {
   web_bytes: "字节",
   web_commit: "提交",
   web_build_time: "构建时间（UTC）",
+  web_upstream_notice: "上游 NOTICE",
+  web_disclaimer:
+    "Evihcra-web 是独立的社区项目，与原始 Evihcra 项目无隶属关系，也未获得其认可或维护。",
   repository_label: "公开仓库",
   author_line: "作者：恒烈 / Henglie / EternalBlaze、Hanxiang",
   web_help_guide: `1. 添加文件或文件夹，也可以直接拖放到此处。
@@ -305,6 +311,9 @@ const ja: WebStrings = {
   web_bytes: "バイト",
   web_commit: "コミット",
   web_build_time: "ビルド時刻 (UTC)",
+  web_upstream_notice: "上流 NOTICE",
+  web_disclaimer:
+    "Evihcra-web は独立したコミュニティプロジェクトです。元の Evihcra プロジェクトとは提携しておらず、承認や保守も受けていません。",
   repository_label: "公開リポジトリ",
   author_line: "作者：Henglie / EternalBlaze、Hanxiang",
   web_help_guide: `1. ファイルまたはフォルダーを追加します。ここへのドラッグ＆ドロップも可能です。
@@ -357,6 +366,9 @@ const ko: WebStrings = {
   web_bytes: "바이트",
   web_commit: "커밋",
   web_build_time: "빌드 시간 (UTC)",
+  web_upstream_notice: "업스트림 NOTICE",
+  web_disclaimer:
+    "Evihcra-web은 독립적인 커뮤니티 프로젝트이며 원래 Evihcra 프로젝트와 제휴, 보증 또는 유지 관리 관계가 없습니다.",
   repository_label: "공개 저장소",
   author_line: "작성자: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. 파일이나 폴더를 추가합니다. 여기로 끌어다 놓아도 됩니다.
@@ -410,6 +422,9 @@ const fr: WebStrings = {
   web_bytes: "octets",
   web_commit: "Commit",
   web_build_time: "Date de compilation (UTC)",
+  web_upstream_notice: "NOTICE d’origine",
+  web_disclaimer:
+    "Evihcra-web est un projet communautaire indépendant. Il n'est ni affilié, ni approuvé, ni maintenu par le projet Evihcra d'origine.",
   repository_label: "Dépôt public",
   author_line: "Auteurs : Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Ajoutez des fichiers ou des dossiers. Le glisser-déposer fonctionne aussi.
@@ -462,6 +477,9 @@ const ru: WebStrings = {
   web_bytes: "байт",
   web_commit: "Коммит",
   web_build_time: "Время сборки (UTC)",
+  web_upstream_notice: "NOTICE оригинала",
+  web_disclaimer:
+    "Evihcra-web — независимый общественный проект. Он не связан с оригинальным проектом Evihcra, не одобрен им и не поддерживается им.",
   repository_label: "Публичный репозиторий",
   author_line: "Авторы: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Добавьте файлы или папки. Перетаскивание тоже поддерживается.
@@ -514,6 +532,9 @@ const ar: WebStrings = {
   web_bytes: "بايت",
   web_commit: "الالتزام",
   web_build_time: "وقت البناء (UTC)",
+  web_upstream_notice: "إشعار المشروع الأصلي",
+  web_disclaimer:
+    "‏Evihcra-web مشروع مجتمعي مستقل، وليس تابعًا لمشروع Evihcra الأصلي ولا معتمدًا أو مُدارًا منه.",
   repository_label: "المستودع العام",
   author_line: "المؤلفون: Henglie / EternalBlaze، Hanxiang",
   web_help_guide: `1. أضف الملفات أو المجلدات، ويمكنك سحبها وإفلاتها هنا.
@@ -566,6 +587,9 @@ const tr: WebStrings = {
   web_bytes: "bayt",
   web_commit: "Commit",
   web_build_time: "Derleme Zamanı (UTC)",
+  web_upstream_notice: "Üst proje NOTICE",
+  web_disclaimer:
+    "Evihcra-web bağımsız bir topluluk projesidir. Orijinal Evihcra projesine bağlı değildir; onun tarafından onaylanmaz veya sürdürülmez.",
   repository_label: "Genel Depo",
   author_line: "Yazarlar: Henglie / EternalBlaze, Hanxiang",
   web_help_guide: `1. Dosya veya klasör ekleyin. Sürükle-bırak da çalışır.
