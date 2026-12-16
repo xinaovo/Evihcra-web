@@ -11,7 +11,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: workers-${{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -58,8 +58,21 @@ jobs:
           path: dist
           if-no-files-found: error
 
+  deploy-cloudflare:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout configuration
+        uses: actions/checkout@v4
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: evihcra-web-dist
+          path: dist
+
       - name: Deploy to Cloudflare Workers
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,3 +81,35 @@ jobs:
           command: >-
             deploy
             --name=${{ vars.CLOUDFLARE_WORKER_NAME || 'evihcra-web' }}
+
+  deploy-netlify:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout configuration
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: evihcra-web-dist
+          path: dist
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_TELEMETRY_DISABLED: "1"
+        run: >-
+          npx --yes netlify-cli@27.28.0 deploy
+          --prod
+          --no-build
+          --dir=dist
+          --site="$NETLIFY_SITE_ID"
+          --message="GitHub Actions ${GITHUB_SHA}"

@@ -77,9 +77,13 @@ npm run preview
 
 If an older service-worker build is stuck on an origin, unregister it once in **DevTools → Application → Service Workers → Unregister** (or clear site data), then reload. New deployments otherwise update through the normal service-worker install/activate cycle.
 
-## Deployment (Cloudflare Workers)
+## Deployment
 
-`.github/workflows/deploy.yml` builds the WASM core and site on every push/PR, then deploys `dist/` to a Cloudflare Workers static-assets Worker on `main`.
+`.github/workflows/deploy.yml` builds the WASM core and site on every push/PR. On `main` pushes and manual dispatches it deploys the same `dist/` artifact to both **Cloudflare Workers** and **Netlify** in parallel jobs.
+
+### Cloudflare Workers
+
+The Cloudflare job deploys `dist/` to a Cloudflare Workers static-assets Worker.
 
 `wrangler.jsonc` describes the Worker (`evihcra-web`) and points its static assets at `./dist`. There is no Worker script to maintain: Wrangler publishes an assets-only Worker.
 
@@ -100,6 +104,22 @@ npx wrangler deploy
 ```
 
 Wrangler prints the `*.workers.dev` URL after deployment. Add a custom domain or route in the Cloudflare dashboard if needed. No custom response headers are required: Workers serves the site over HTTPS, and OPFS only needs a secure context (`localhost` also works locally).
+
+### Netlify
+
+`netlify.toml` publishes `dist/` and sets `sw.js` to revalidate so PWA updates are picked up. The Netlify job downloads the CI build artifact and runs the Netlify CLI with `--prod --no-build` (no build is repeated on Netlify).
+
+Required repository secrets for Netlify:
+
+- `NETLIFY_AUTH_TOKEN` — a Netlify personal access token
+- `NETLIFY_SITE_ID` — the target Netlify site ID
+
+To deploy manually from a machine with Netlify credentials:
+
+```bash
+npm run build
+npx netlify-cli@27.28.0 deploy --prod --no-build --dir=dist
+```
 
 ## Browser notes
 
@@ -133,6 +153,7 @@ public/icons/           PWA / Apple touch icons
 public/manifest.webmanifest
 public/wasm/            generated Emscripten assets (gitignored)
 wrangler.jsonc          Cloudflare Workers static-assets configuration
+netlify.toml            Netlify publish directory and headers
 ```
 
 ## License
